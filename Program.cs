@@ -62,7 +62,6 @@ static class Program
             if (string.IsNullOrEmpty(userWrite))
             {
                 Console.WriteLine("Please enter a valid item name.");
-                userWrite = String.Empty;
                 continue;
             }
             else if (_items.ContainsKey(userWrite))
@@ -73,7 +72,6 @@ static class Program
             else
             {
                 Console.WriteLine("Item not found. Please enter a valid item name.");
-                userWrite = String.Empty;
                 continue;
             }
         }
