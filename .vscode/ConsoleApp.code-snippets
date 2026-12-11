@@ -1,0 +1,39 @@
+{
+    "Console.WriteLine":  {
+                              "prefix":  "cw",
+                              "body":  [
+                                           "Console.WriteLine(${1:message});$0"
+                                       ],
+                              "description":  "Write a line to the console"
+                          },
+    "Console.ReadLine":  {
+                             "prefix":  "cr",
+                             "body":  [
+                                          "string? ${1:input} = Console.ReadLine();$0"
+                                      ],
+                             "description":  "Read a line from the console"
+                         },
+    "Main method":  {
+                        "prefix":  "main",
+                        "body":  [
+                                     "internal static class Program",
+                                     "{",
+                                     "\tprivate static void Main(string[] args)",
+                                     "\t{",
+                                     "\t\t$0",
+                                     "\t}",
+                                     "}"
+                                 ],
+                        "description":  "Create a classic Main entry point"
+                    },
+    "Class":  {
+                  "prefix":  "class",
+                  "body":  [
+                               "internal class ${1:ClassName}",
+                               "{",
+                               "\t$0",
+                               "}"
+                           ],
+                  "description":  "Create a C# class"
+              }
+}

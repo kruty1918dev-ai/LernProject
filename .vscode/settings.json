@@ -1,0 +1,21 @@
+{
+    "dotnet.projectSdkPath":  "C:\\Users\\yelyzaveta.khodos.TP-GE26-20\\.dotnet\\dotnet.exe",
+    "dotnetAcquisitionExtension.existingDotnetPath":  [
+                                                          {
+                                                              "extensionId":  "ms-dotnettools.csharp",
+                                                              "path":  "C:\\Users\\yelyzaveta.khodos.TP-GE26-20\\.dotnet\\dotnet.exe"
+                                                          },
+                                                          {
+                                                              "extensionId":  "ms-dotnettools.csdevkit",
+                                                              "path":  "C:\\Users\\yelyzaveta.khodos.TP-GE26-20\\.dotnet\\dotnet.exe"
+                                                          }
+                                                      ],
+    "terminal.integrated.env.windows":  {
+                                            "DOTNET_ROOT":  "${env:USERPROFILE}\\.dotnet",
+                                            "PATH":  "${env:USERPROFILE}\\.dotnet;${env:PATH}"
+                                        },
+    "[csharp]":  {
+                     "editor.tabCompletion":  "onlySnippets",
+                     "editor.snippetSuggestions":  "top"
+                 }
+}
