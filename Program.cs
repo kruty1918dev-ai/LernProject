@@ -10,7 +10,7 @@ static class Program
     /// A dictionary that holds the available items in the store along with their prices.
     /// </summary>
     private static Dictionary<string, decimal> _items =
-    new Dictionary<string, decimal>
+    new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase)
     {
         {
             "Apple", 1.99m
@@ -50,7 +50,7 @@ static class Program
         while (true)
         {
             string userWrite = String.Empty;
-            userWrite = Console.ReadLine();
+            userWrite = GetUserInput();
 
             if (userWrite == "quit")
             {
@@ -60,9 +60,15 @@ static class Program
 
             while (true)
             {
+                if (String.IsNullOrEmpty(userWrite))
+                {
+                    userWrite = GetUserInput();
+                }
+
                 if (string.IsNullOrEmpty(userWrite))
                 {
                     Console.WriteLine("Please enter a valid item name.");
+                    userWrite = String.Empty;
                     continue;
                 }
                 else if (_items.ContainsKey(userWrite))
@@ -73,10 +79,16 @@ static class Program
                 else
                 {
                     Console.WriteLine("Item not found. Please enter a valid item name.");
+                    userWrite = String.Empty;
                     continue;
                 }
             }
         }
+    }
+
+    private static string GetUserInput()
+    {
+        return Console.ReadLine().Trim();
     }
 
     /// <summary>
