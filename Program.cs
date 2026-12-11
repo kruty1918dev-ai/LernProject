@@ -47,41 +47,34 @@ static class Program
         DisplayQuitOption();
 
 
+        string userWrite = String.Empty;
+
         while (true)
         {
-            string userWrite = String.Empty;
             userWrite = GetUserInput();
 
             if (userWrite == "quit")
             {
                 Console.WriteLine("Exiting the store. Thank you for visiting!");
-                break;
+                return;
             }
 
-            while (true)
+            if (string.IsNullOrEmpty(userWrite))
             {
-                if (String.IsNullOrEmpty(userWrite))
-                {
-                    userWrite = GetUserInput();
-                }
-
-                if (string.IsNullOrEmpty(userWrite))
-                {
-                    Console.WriteLine("Please enter a valid item name.");
-                    userWrite = String.Empty;
-                    continue;
-                }
-                else if (_items.ContainsKey(userWrite))
-                {
-                    BuyItem(userWrite);
-                    break;
-                }
-                else
-                {
-                    Console.WriteLine("Item not found. Please enter a valid item name.");
-                    userWrite = String.Empty;
-                    continue;
-                }
+                Console.WriteLine("Please enter a valid item name.");
+                userWrite = String.Empty;
+                continue;
+            }
+            else if (_items.ContainsKey(userWrite))
+            {
+                BuyItem(userWrite);
+                continue;
+            }
+            else
+            {
+                Console.WriteLine("Item not found. Please enter a valid item name.");
+                userWrite = String.Empty;
+                continue;
             }
         }
     }
